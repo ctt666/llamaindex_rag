@@ -1,0 +1,36 @@
+# LlamaIndex相关依赖
+llama-index>=0.10.0
+llama-parse>=0.4.0
+llama-index-embeddings-openai>=0.1.0
+llama-index-multi-modal-llms-openai>=0.1.0
+
+# 数据处理
+pandas>=2.0.0
+beautifulsoup4>=4.12.0
+lxml>=4.9.0
+
+# 图像处理
+Pillow>=10.0.0
+pdf2image>=1.16.0
+pytesseract>=0.3.10
+
+# 异步处理
+httpx>=0.25.0
+
+# 其他工具
+orjson>=3.9.0
+
+llama-cloud
+
+llama-index-vector-stores-qdrant
+llama_index
+ftfy
+regex
+tqdm
+torch 
+torchvision
+matplotlib 
+scikit-image
+qdrant_client
+ipython
+wikipedia

@@ -1,0 +1,29 @@
+{
+    // Python 调试配置
+    "version": "0.2.0",
+    "configurations": [
+        {
+            // 直接以脚本方式运行当前打开的 Python 文件
+            "name": "Debug 当前文件 (脚本)",
+            "type": "python",
+            "request": "launch",
+            "program": "${file}",
+            "console": "integratedTerminal",
+            "justMyCode": true,
+            "stopOnEntry": false
+        },
+        {
+            // 使用 pytest 调试当前打开的测试文件（如 test_xxx.py）
+            "name": "Debug 当前测试文件 (pytest)",
+            "type": "python",
+            "request": "launch",
+            "module": "pytest",
+            "args": [
+                "${file}"
+            ],
+            "cwd": "${workspaceFolder}/src/ingestion",
+            "console": "integratedTerminal",
+            "justMyCode": true
+        }
+    ]
+}
