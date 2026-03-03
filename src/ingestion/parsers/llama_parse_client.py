@@ -1,11 +1,15 @@
 """LlamaParse API客户端封装"""
 
 import os
+import re
+import logging
+from pathlib import Path
 from typing import Dict, List, Optional
+from llama_cloud import AsyncLlamaCloud
+import httpx
 
-from llama_index.core import SimpleDirectoryReader
-from llama_parse import LlamaParse
 
+logger = logging.getLogger(__name__)
 
 class LlamaParseClient:
     """LlamaParse API客户端封装"""
@@ -30,24 +34,16 @@ class LlamaParseClient:
         """
         # 注意：新版本的 LlamaParse 不再支持 use_extractors, table_extraction_format, extract_images, ocr 参数
         # 默认情况下，表格和图像会自动提取，OCR 默认启用
-        self.parser = LlamaParse(
-            api_key=api_key,
-            result_type=result_type,
-            num_workers=num_workers,
-            language=language,
-            parsing_instruction=parsing_instruction,
-            # 新版本参数：
-            disable_ocr=False,  # 启用OCR（默认已启用）
-            disable_image_extraction=False,  # 启用图像提取（默认已启用）
-            output_tables_as_HTML=(result_type == "json"),  # JSON格式时输出HTML表格，Markdown时使用Markdown表格
-        )
-        self.api_key = api_key
+        self.parser = AsyncLlamaCloud(
+            api_key=api_key
+            )
 
     async def parse_pdf(
         self,
         pdf_path: str,
         doc_id: str,
-        version_id: str
+        version_id: str,
+        tmp_path: str = "",
     ) -> Dict:
         """
         解析PDF文件
@@ -77,65 +73,72 @@ class LlamaParseClient:
                     "success": False,
                     "error": f"PDF file not found: {pdf_path}"
                 }
+
+            file_obj = await self.parser.files.create(file=pdf_path, purpose="parse")
+            result = await self.parser.parsing.parse(
+                file_id=file_obj.id,
+                tier="agentic",
+                version="latest",
+                input_options={},
+                output_options={
+                    "markdown": {
+                        "tables": {
+                            "output_tables_as_markdown": True,
+                            "merge_continued_tables": True,
+                        },
+                    },
+                    "images_to_save": ["layout"],
+                },
+                expand=["text", "markdown", "items", "images_content_metadata"],
+            )
+            # import json
+            # with open("/Users/ctt/Desktop/jupyter-test/llamaindex-rag/src/ingestion/output.json", "r", encoding="utf-8") as f:
+            #     json_result = json.load(f)
             
-            # 使用SimpleDirectoryReader加载PDF
-            documents = SimpleDirectoryReader(
-                input_files=[pdf_path],
-                file_extractor={".pdf": self.parser}
-            ).load_data()
+            # # 将 JSON 转换为 ParsingGetResponse 类型的对象
+            # result = self._json_to_parsing_response(json_result)
             
-            if not documents:
-                return {
-                    "success": False,
-                    "error": "No documents extracted"
-                }
-            
-            # 提取LlamaParse的JSON结果
-            parsed_json = documents[0].extra_info.get("llama_parse_json", {})
-            
-            # 如果没有JSON结果，尝试从文档文本中提取
-            if not parsed_json:
-                # 如果result_type是markdown，需要从文档文本中解析
-                # 这里简化处理，返回基本结构
-                return {
-                    "success": True,
-                    "data": {
-                        "pages": [{
-                            "page_number": 1,
-                            "paragraphs": [{"text": documents[0].text, "bbox": {}, "style": {}}],
-                            "sections": []
-                        }],
-                        "tables": [],
-                        "images": [],
-                        "references": [],
-                        "metadata": {
-                            "doc_id": doc_id,
-                            "version_id": version_id,
-                            "total_pages": 1,
-                            "source_path": pdf_path
-                        }
-                    }
-                }
-            
-            # 标准化解析结果结构
+            # 构建策略: 纯文本合并分块, tables单独存储, images分别存储image_collection和语义text_collection
+            pages = result.items.pages
+            images = result.images_content_metadata.images
             standardized_result = {
                 "success": True,
                 "data": {
-                    "pages": self._extract_pages(parsed_json),
-                    "tables": self._extract_tables(parsed_json),
-                    "images": self._extract_images(parsed_json),
-                    "references": self._extract_references(parsed_json),
+                    "texts": "",
+                    "tables": [],
+                    "images": [],
                     "metadata": {
                         "doc_id": doc_id,
                         "version_id": version_id,
-                        "total_pages": parsed_json.get("total_pages", len(parsed_json.get("pages", []))),
+                        "total_pages": len(pages),
                         "source_path": pdf_path
                     }
                 }
             }
+            # 构建texts
+            for page in pages:
+                items = page.items
+                for item in items:
+                    # Table 类型名根据 SDK 版本可能需调整,此处假设 result.items.pages 结构正确
+                    # 使用 getattr 安全检查 rows 属性，避免 HeaderItem 等类型没有该属性时报错
+                    if getattr(item, "rows", None) is not None:
+                        csv_data = item.csv if item.csv else []
+                        bbox_data = item.bbox
+                        print(f"Table found on page {page.page_number - 1} with {len(csv_data)} rows and {bbox_data} location")
+                        standardized_result["data"]["tables"].append(item.md)
+                        continue
+                    standardized_result["data"]["texts"] += item.md + "\n"
+
+            # 验证返回的图片下载地址、大小等
+            for image in images:
+                presigned_url = image.presigned_url
+                if not presigned_url:
+                    continue
+                standardized_result["data"]["images"].append({
+                    "url": presigned_url,
+                })
             
-            return standardized_result
-            
+            return standardized_result  
         except Exception as e:
             return {
                 "success": False,
@@ -216,3 +219,21 @@ class LlamaParseClient:
         # 引用信息由ReferenceExtractor提取，存储在TextNode.metadata中
         return references
 
+    # 将result对象序列化为可JSON序列化的dict
+    @staticmethod
+    def result_to_dict(obj):
+        """
+        将复杂对象转换为只包含基本类型的dict, 递归处理嵌套对象。
+        防御性写法, 保证能处理 llama_cloud 典型的 response 模型。
+        """
+        if isinstance(obj, dict):
+            return {k: LlamaParseClient.result_to_dict(v) for k, v in obj.items()}
+        elif isinstance(obj, list):
+            return [LlamaParseClient.result_to_dict(i) for i in obj]
+        elif hasattr(obj, "__dict__"):
+            return {k: LlamaParseClient.result_to_dict(v) for k, v in obj.__dict__.items() if not k.startswith("_")}
+        elif hasattr(obj, "model_dump"):
+            # llama_cloud 结构可能是pydantic模型
+            return LlamaParseClient.result_to_dict(obj.model_dump())
+        else:
+            return obj

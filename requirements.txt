@@ -1,8 +1,9 @@
 # LlamaIndex相关依赖
-llama-index>=0.10.0
-llama-parse>=0.4.0
-llama-index-embeddings-openai>=0.1.0
-llama-index-multi-modal-llms-openai>=0.1.0
+# llama-index>=0.10.0
+# llama-parse>=0.4.0
+# llama-index-embeddings-openai>=0.1.0
+# llama-index-multi-modal-llms-openai>=0.1.0
+openai
 
 # 数据处理
 pandas>=2.0.0
@@ -20,10 +21,9 @@ httpx>=0.25.0
 # 其他工具
 orjson>=3.9.0
 
-llama-cloud
+llama-cloud>=1.0
 
 llama-index-vector-stores-qdrant
-llama_index
 ftfy
 regex
 tqdm
@@ -33,4 +33,8 @@ matplotlib
 scikit-image
 qdrant_client
 ipython
-wikipedia
+wikipedia>=1.4.0
+dashscope
+mcp
+fastembed
+llama-index-llms-openai-like

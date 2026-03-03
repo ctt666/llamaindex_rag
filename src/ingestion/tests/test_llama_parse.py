@@ -3,16 +3,13 @@ import httpx
 import re
 
 import pytest
-import asyncio
-import httpx
-import re
 
 @pytest.mark.anyio
 async def test_llama_parse_pdf_and_image(tmp_path):
     client = AsyncLlamaCloud(api_key="llx-DXAjOfTJWydwEvYl0cuH8Dl7HF3LBeBpwBdWPrcdVPvL2H8c")
 
     # 上传PDF文档并解析
-    file_obj = await client.files.create(file="/Users/ctt/Desktop/jupyter-test/llamaindex-rag/src/ingestion/tests/data/dive-into-design-patterns-zh-demo.pdf", purpose="parse")
+    file_obj = await client.files.create(file="/Users/ctt/Desktop/jupyter-test/llamaindex-rag/src/ingestion/tests/data/graphrag.pdf", purpose="parse")
 
     result = await client.parsing.parse(
         file_id=file_obj.id,
@@ -22,10 +19,11 @@ async def test_llama_parse_pdf_and_image(tmp_path):
         output_options={
             "markdown": {
                 "tables": {
-                    "output_tables_as_markdown": False,
+                    "output_tables_as_markdown": True,
+                    "merge_continued_tables": True,
                 },
             },
-            "images_to_save": ["screenshot"],
+            "images_to_save": ["layout"],
         },
         processing_options={
             "ignore": {
@@ -37,7 +35,29 @@ async def test_llama_parse_pdf_and_image(tmp_path):
         },
         expand=["text", "markdown", "items", "images_content_metadata"],
     )
+    import orjson
 
+    # 将result对象序列化为可JSON序列化的dict
+    def result_to_dict(obj):
+        """
+        将复杂对象转换为只包含基本类型的dict, 递归处理嵌套对象。
+        防御性写法, 保证能处理 llama_cloud 典型的 response 模型。
+        """
+        if isinstance(obj, dict):
+            return {k: result_to_dict(v) for k, v in obj.items()}
+        elif isinstance(obj, list):
+            return [result_to_dict(i) for i in obj]
+        elif hasattr(obj, "__dict__"):
+            return {k: result_to_dict(v) for k, v in obj.__dict__.items() if not k.startswith("_")}
+        elif hasattr(obj, "model_dump"):
+            # llama_cloud 结构可能是pydantic模型
+            return result_to_dict(obj.model_dump())
+        else:
+            return obj
+
+    result_json = result_to_dict(result)
+    with open("output.json", "wb") as f:
+        f.write(orjson.dumps(result_json, option=orjson.OPT_INDENT_2))
     # 基本断言确保数据结构存在
     assert hasattr(result, "markdown")
     assert hasattr(result.markdown, "pages")
@@ -61,6 +81,8 @@ async def test_llama_parse_pdf_and_image(tmp_path):
                 assert item.csv is not None
                 print(f"Table found on page {page.page_number} with {len(item.csv)} rows and {item.bbox} location")
     # 可以没有表格，不强制assert
+    if found_table:
+        print("Table detection completed successfully")
 
     # 定义用于判定截图文件名的函数
     def is_page_screenshot(image_name: str) -> bool:

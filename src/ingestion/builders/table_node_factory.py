@@ -1,25 +1,26 @@
 """表格节点工厂，负责表格解析和跨页合并"""
 
-import json
-import uuid
-from typing import Dict, List, Optional
+import logging
+from io import StringIO
+from typing import Dict, List
 
 import pandas as pd
-from bs4 import BeautifulSoup
 
 from llama_index.core.schema import TextNode
+from llama_index.core.embeddings import BaseEmbedding
 
+logger = logging.getLogger(__name__)
 
 class TableNodeFactory:
     """表格节点工厂，负责表格解析和跨页合并"""
 
-    def __init__(self):
+    def __init__(self, embed_model: BaseEmbedding = None):
         """初始化表格节点工厂"""
-        pass
+        self.embed_model = embed_model
 
     async def build_nodes(
         self,
-        tables: List[Dict],
+        tables_md: List[str],
         doc_id: str,
         version_id: str,
         metadata: Dict
@@ -38,114 +39,70 @@ class TableNodeFactory:
         """
         nodes = []
         
-        # 按table_id分组，处理跨页表格
-        tables_by_id = {}
-        for table_data in tables:
-            table_id = table_data.get("table_id", str(uuid.uuid4()))
-            if table_id not in tables_by_id:
-                tables_by_id[table_id] = []
-            tables_by_id[table_id].append(table_data)
-        
+        logger.info(f"start building {len(tables_md)} table nodes")
         # 对每个表格（可能跨页）构建节点
-        for table_id, table_parts in tables_by_id.items():
+        for table_index, table in enumerate(tables_md, start=1):
             try:
-                # 合并跨页表格
-                merged_table = self._merge_cross_page_table(table_parts)
-                
-                # 转换为DataFrame
-                df = self._html_to_dataframe(merged_table.get("html", ""))
-                
-                # 构建表格节点
                 table_node = TextNode(
-                    text=self._dataframe_to_text(df),
+                    text=table,
+                    embedding=self.embed_model.get_text_embedding(table),
                     metadata={
                         "doc_id": doc_id,
                         "version_id": version_id,
-                        "table_id": table_id,
-                        "table_html": merged_table.get("html", ""),
-                        "table_markdown": merged_table.get("markdown", ""),
-                        "table_dataframe": df.to_json(orient="records") if not df.empty else "[]",  # 序列化DataFrame
-                        "page_span": merged_table.get("page_span", {}),
-                        "row_count": len(df),
-                        "col_count": len(df.columns) if not df.empty else 0,
+                        "table_id": table_index,
                         "node_type": "table",
                         **metadata
                     }
                 )
-                
                 nodes.append(table_node)
             except Exception as e:
-                # TODO: 使用logger替代print
-                print(f"Warning: Failed to build table node {table_id}: {e}")
+                # 如果表格解析失败，记录警告但继续处理其他表格
+                logger.warning(f"Table node building failed: {e}")
                 continue
 
+        logger.info(f"finish building {len(nodes)} table nodes")
         return nodes
-
-    def _merge_cross_page_table(self, table_parts: List[Dict]) -> Dict:
+    
+    def _markdown_to_dataframe(self, markdown_table: str) -> pd.DataFrame:
         """
-        合并跨页表格
+        将markdown格式的表格字符串转换为DataFrame
         
         Args:
-            table_parts: 表格片段列表
-            
-        Returns:
-            合并后的表格字典
-        """
-        if len(table_parts) == 1:
-            return table_parts[0]
-        
-        # 按页码排序
-        sorted_parts = sorted(
-            table_parts,
-            key=lambda x: x.get("page_span", {}).get("start", 0) if isinstance(x.get("page_span"), dict) else 0
-        )
-        
-        # 合并HTML内容
-        merged_html = ""
-        for part in sorted_parts:
-            html = part.get("html", "")
-            if html:
-                merged_html += html
-        
-        # 计算合并后的页码范围
-        page_span = {
-            "start": sorted_parts[0].get("page_span", {}).get("start", 0) if isinstance(sorted_parts[0].get("page_span"), dict) else 0,
-            "end": sorted_parts[-1].get("page_span", {}).get("end", 0) if isinstance(sorted_parts[-1].get("page_span"), dict) else 0
-        }
-        
-        return {
-            "html": merged_html,
-            "markdown": sorted_parts[0].get("markdown", ""),
-            "page_span": page_span
-        }
-
-    def _html_to_dataframe(self, html: str) -> pd.DataFrame:
-        """
-        将HTML表格转换为DataFrame
-        
-        Args:
-            html: HTML表格字符串
+            markdown_table: markdown格式的表格字符串
             
         Returns:
             DataFrame对象
         """
-        if not html:
+        # 清理markdown表格格式，移除分隔行（如 |---|---|）
+        lines = markdown_table.strip().split('\n')
+        cleaned_lines = []
+        for line in lines:
+            # 跳过分隔行（只包含 |、-、:、空格的行）
+            if not all(c in '|:- \t' for c in line.strip()):
+                cleaned_lines.append(line)
+        
+        if not cleaned_lines:
             return pd.DataFrame()
         
+        # 使用pandas.read_csv解析，分隔符为|
         try:
-            soup = BeautifulSoup(html, "html.parser")
-            table = soup.find("table")
-            if table:
-                # 使用pandas读取HTML表格
-                dfs = pd.read_html(str(table))
-                if dfs:
-                    return dfs[0]
+            df = pd.read_csv(
+                StringIO('\n'.join(cleaned_lines)),
+                sep='|',
+                skipinitialspace=True,
+                engine='python'
+            )
+            # 移除首尾的空列（markdown表格通常首尾有|）
+            df = df.iloc[:, 1:-1] if len(df.columns) > 2 else df
+            # 清理列名中的空格
+            df.columns = df.columns.str.strip()
+            # 移除空行
+            df = df.dropna(how='all')
+            return df
+        except Exception:
+            # 如果解析失败，返回空DataFrame
             return pd.DataFrame()
-        except Exception as e:
-            # TODO: 使用logger替代print
-            print(f"Warning: HTML to DataFrame conversion failed: {e}")
-            return pd.DataFrame()
-
+    
     def _dataframe_to_text(self, df: pd.DataFrame) -> str:
         """
         将DataFrame转换为文本描述（用于向量检索）
@@ -157,7 +114,7 @@ class TableNodeFactory:
             文本描述字符串
         """
         if df.empty:
-            return "空表格"
+            return ""
         
         # 生成表格的文本描述
         text_parts = [
@@ -168,11 +125,6 @@ class TableNodeFactory:
         # 添加前几行数据作为示例
         if len(df) > 0:
             text_parts.append("\n前几行数据：")
-            try:
-                text_parts.append(df.head(3).to_string())
-            except Exception:
-                # 如果to_string失败，使用简单的字符串表示
-                text_parts.append(str(df.head(3).values.tolist()))
+            text_parts.append(df.head(3).to_string())
         
         return "\n".join(text_parts)
-

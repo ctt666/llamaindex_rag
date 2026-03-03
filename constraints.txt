@@ -1,0 +1,19 @@
+# LlamaIndex 相关包版本约束（基于当前 conda 环境已安装版本）
+# 用于解决 pip dependency resolution-too-deep 错误
+llama-index==0.14.10
+llama-index-core==0.14.10
+llama-index-embeddings-openai==0.5.1
+llama-index-multi-modal-llms-openai==0.6.2
+llama-index-llms-openai==0.6.12
+llama-index-readers-file==0.5.4
+llama-index-vector-stores-qdrant==0.9.1
+# llama-index-indices-managed-llama-cloud 版本由 llama-cloud>=1.0 的依赖决定，不在此固定
+llama-index-cli==0.5.3
+# llama-cloud 版本由 requirements.txt 中的 >=1.0 决定，不在此固定
+qdrant_client==1.16.2
+pypdf==6.4.2
+openai==2.13.0
+httpx==0.28.1
+pydantic==2.12.5
+pydantic-core==2.41.5
+httpcore==1.0.9

@@ -1,0 +1,190 @@
+2026-02-19 15:59:28,206 - ingestion_pipeline - INFO - {"timestamp": "2026-02-19T07:59:28.206430", "message": "Processing document: test_graphrag, version: v1, is_latest: True", "doc_id": "test_graphrag", "version_id": "v1", "is_latest": true}
+2026-02-19 16:00:27,221 - ingestion_pipeline - ERROR - {"timestamp": "2026-02-19T08:00:27.221170", "message": "Ingestion failed: test_graphrag", "doc_id": "test_graphrag", "version_id": "v1"}
+Traceback (most recent call last):
+  File "/Users/ctt/Desktop/jupyter-test/llamaindex-rag/src/ingestion/service/knowledge_base.py", line 102, in process_document
+    nodes = await self.node_builder.build_all_nodes(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ctt/Desktop/jupyter-test/llamaindex-rag/src/ingestion/builders/node_builder.py", line 60, in build_all_nodes
+    self.text_factory.build_nodes(
+TypeError: TextNodeFactory.build_nodes() got an unexpected keyword argument 'pages'
+2026-02-19 16:06:47,807 - ingestion_pipeline - INFO - {"timestamp": "2026-02-19T08:06:47.807519", "message": "Processing document: test_graphrag, version: v1, is_latest: True", "doc_id": "test_graphrag", "version_id": "v1", "is_latest": true}
+2026-02-19 16:07:04,961 - ingestion_pipeline - ERROR - {"timestamp": "2026-02-19T08:07:04.961104", "message": "Ingestion failed: test_graphrag", "doc_id": "test_graphrag", "version_id": "v1"}
+Traceback (most recent call last):
+  File "/Users/ctt/Desktop/jupyter-test/llamaindex-rag/src/ingestion/service/knowledge_base.py", line 102, in process_document
+    nodes = await self.node_builder.build_all_nodes(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ctt/Desktop/jupyter-test/llamaindex-rag/src/ingestion/builders/node_builder.py", line 60, in build_all_nodes
+    self.text_factory.build_nodes(
+TypeError: TextNodeFactory.build_nodes() missing 1 required positional argument: 'citations'
+2026-02-19 16:20:24,591 - ingestion_pipeline - INFO - {"timestamp": "2026-02-19T08:20:24.583439", "message": "Processing document: test_graphrag, version: v1, is_latest: True", "doc_id": "test_graphrag", "version_id": "v1", "is_latest": true}
+2026-02-19 16:20:29,766 - ingestion_pipeline - ERROR - {"timestamp": "2026-02-19T08:20:29.765963", "message": "Ingestion failed: test_graphrag", "doc_id": "test_graphrag", "version_id": "v1"}
+Traceback (most recent call last):
+  File "/Users/ctt/Desktop/jupyter-test/llamaindex-rag/src/ingestion/service/knowledge_base.py", line 99, in process_document
+    raise Exception(f"Parsing failed: {parse_result.get('error')}")
+Exception: Parsing failed: Connection error.
+2026-02-22 13:12:30,528 - ingestion_pipeline - INFO - {"timestamp": "2026-02-22T05:12:30.525347", "message": "Processing document: test_graphrag, version: v1, is_latest: True", "doc_id": "test_graphrag", "version_id": "v1", "is_latest": true}
+2026-02-22 13:15:34,831 - ingestion_pipeline - ERROR - {"timestamp": "2026-02-22T05:15:34.829417", "message": "Ingestion failed: test_graphrag", "doc_id": "test_graphrag", "version_id": "v1"}
+Traceback (most recent call last):
+  File "/Users/ctt/Desktop/jupyter-test/llamaindex-rag/src/ingestion/service/knowledge_base.py", line 99, in process_document
+    raise Exception(f"Parsing failed: {parse_result.get('error')}")
+Exception: Parsing failed: 'builtin_function_or_method' object has no attribute 'pages'
+2026-02-22 13:20:36,962 - ingestion_pipeline - INFO - {"timestamp": "2026-02-22T05:20:36.961232", "message": "Processing document: test_graphrag, version: v1, is_latest: True", "doc_id": "test_graphrag", "version_id": "v1", "is_latest": true}
+2026-02-22 13:23:05,528 - ingestion_pipeline - ERROR - {"timestamp": "2026-02-22T05:23:05.527433", "message": "Ingestion failed: test_graphrag", "doc_id": "test_graphrag", "version_id": "v1"}
+Traceback (most recent call last):
+  File "/Users/ctt/Desktop/jupyter-test/llamaindex-rag/src/ingestion/service/knowledge_base.py", line 99, in process_document
+    raise Exception(f"Parsing failed: {parse_result.get('error')}")
+Exception: Parsing failed: 'builtin_function_or_method' object is not iterable
+2026-02-22 13:26:28,319 - ingestion_pipeline - INFO - {"timestamp": "2026-02-22T05:26:28.317813", "message": "Processing document: test_graphrag, version: v1, is_latest: True", "doc_id": "test_graphrag", "version_id": "v1", "is_latest": true}
+2026-02-22 13:29:17,612 - ingestion_pipeline - INFO - {"timestamp": "2026-02-22T05:29:17.612599", "message": "Processing document: test_graphrag, version: v1, is_latest: True", "doc_id": "test_graphrag", "version_id": "v1", "is_latest": true}
+2026-02-22 13:42:15,272 - ingestion_pipeline - INFO - {"timestamp": "2026-02-22T05:42:15.272585", "message": "Processing document: test_graphrag, version: v1, is_latest: True", "doc_id": "test_graphrag", "version_id": "v1", "is_latest": true}
+2026-02-22 13:42:47,913 - ingestion_pipeline - INFO - {"timestamp": "2026-02-22T05:42:47.913498", "message": "Processing document: test_graphrag, version: v1, is_latest: True", "doc_id": "test_graphrag", "version_id": "v1", "is_latest": true}
+2026-02-22 13:44:32,947 - ingestion_pipeline - INFO - {"timestamp": "2026-02-22T05:44:32.947429", "message": "Processing document: test_graphrag, version: v1, is_latest: True", "doc_id": "test_graphrag", "version_id": "v1", "is_latest": true}
+2026-02-22 13:46:20,419 - ingestion_pipeline - INFO - {"timestamp": "2026-02-22T05:46:20.418734", "message": "Processing document: test_graphrag, version: v1, is_latest: True", "doc_id": "test_graphrag", "version_id": "v1", "is_latest": true}
+2026-02-22 13:46:20,420 - ingestion_pipeline - ERROR - {"timestamp": "2026-02-22T05:46:20.420425", "message": "Ingestion failed: test_graphrag", "doc_id": "test_graphrag", "version_id": "v1"}
+Traceback (most recent call last):
+  File "/Users/ctt/Desktop/jupyter-test/llamaindex-rag/src/ingestion/service/knowledge_base.py", line 99, in process_document
+    raise Exception(f"Parsing failed: {parse_result.get('error')}")
+Exception: Parsing failed: 'dict' object has no attribute 'rows'
+2026-02-22 13:47:39,144 - ingestion_pipeline - INFO - {"timestamp": "2026-02-22T05:47:39.144011", "message": "Processing document: test_graphrag, version: v1, is_latest: True", "doc_id": "test_graphrag", "version_id": "v1", "is_latest": true}
+2026-02-22 13:54:34,673 - ingestion_pipeline - INFO - {"timestamp": "2026-02-22T05:54:34.673531", "message": "Processing document: test_graphrag, version: v1, is_latest: True", "doc_id": "test_graphrag", "version_id": "v1", "is_latest": true}
+2026-02-22 14:03:52,163 - ingestion_pipeline - INFO - {"timestamp": "2026-02-22T06:03:52.163144", "message": "Processing document: test_graphrag, version: v1, is_latest: True", "doc_id": "test_graphrag", "version_id": "v1", "is_latest": true}
+2026-02-22 15:02:11,707 - ingestion_pipeline - INFO - {"timestamp": "2026-02-22T07:02:11.707429", "message": "Processing document: test_graphrag, version: v1, is_latest: True", "doc_id": "test_graphrag", "version_id": "v1", "is_latest": true}
+2026-02-22 15:11:36,292 - ingestion_pipeline - INFO - {"timestamp": "2026-02-22T07:11:36.292634", "message": "Processing document: test_graphrag, version: v1, is_latest: True", "doc_id": "test_graphrag", "version_id": "v1", "is_latest": true}
+2026-02-22 15:18:56,462 - ingestion_pipeline - INFO - {"timestamp": "2026-02-22T07:18:56.462448", "message": "Processing document: test_graphrag, version: v1, is_latest: True", "doc_id": "test_graphrag", "version_id": "v1", "is_latest": true}
+2026-02-22 15:20:10,592 - ingestion_pipeline - ERROR - {"timestamp": "2026-02-22T07:20:10.592506", "message": "Ingestion failed: test_graphrag", "doc_id": "test_graphrag", "version_id": "v1"}
+Traceback (most recent call last):
+  File "/Users/ctt/Desktop/jupyter-test/llamaindex-rag/src/ingestion/service/knowledge_base.py", line 112, in process_document
+    self.vector_store.add_text_nodes(text_nodes)
+  File "/Users/ctt/Desktop/jupyter-test/llamaindex-rag/src/ingestion/persist/qdrant.py", line 32, in add_text_nodes
+    self.text_store.add(nodes)
+  File "/opt/anaconda3/envs/llamaindex-rag/lib/python3.12/site-packages/llama_index/vector_stores/qdrant/base.py", line 537, in add
+    vector_size=len(nodes[0].get_embedding()),
+                    ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/envs/llamaindex-rag/lib/python3.12/site-packages/llama_index/core/schema.py", line 471, in get_embedding
+    raise ValueError("embedding not set.")
+ValueError: embedding not set.
+2026-02-22 15:34:41,865 - ingestion_pipeline - INFO - {"timestamp": "2026-02-22T07:34:41.865209", "message": "Processing document: test_graphrag, version: v1, is_latest: True", "doc_id": "test_graphrag", "version_id": "v1", "is_latest": true}
+2026-02-22 15:48:10,768 - ingestion_pipeline - ERROR - {"timestamp": "2026-02-22T07:48:10.768580", "message": "Ingestion failed: test_graphrag", "doc_id": "test_graphrag", "version_id": "v1"}
+Traceback (most recent call last):
+  File "/Users/ctt/Desktop/jupyter-test/llamaindex-rag/src/ingestion/service/knowledge_base.py", line 113, in process_document
+    self.vector_store.add_image_nodes(image_nodes)
+  File "/Users/ctt/Desktop/jupyter-test/llamaindex-rag/src/ingestion/persist/qdrant.py", line 35, in add_image_nodes
+    self.image_store.add(nodes)
+  File "/opt/anaconda3/envs/llamaindex-rag/lib/python3.12/site-packages/llama_index/vector_stores/qdrant/base.py", line 551, in add
+    self._client.upload_points(
+  File "/opt/anaconda3/envs/llamaindex-rag/lib/python3.12/site-packages/qdrant_client/qdrant_client.py", line 1868, in upload_points
+    return self._client.upload_points(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/envs/llamaindex-rag/lib/python3.12/site-packages/qdrant_client/local/qdrant_local.py", line 831, in upload_points
+    self._upload_points(collection_name, points, update_filter=update_filter)
+  File "/opt/anaconda3/envs/llamaindex-rag/lib/python3.12/site-packages/qdrant_client/local/qdrant_local.py", line 839, in _upload_points
+    collection = self._get_collection(collection_name)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/envs/llamaindex-rag/lib/python3.12/site-packages/qdrant_client/local/qdrant_local.py", line 183, in _get_collection
+    raise ValueError(f"Collection {collection_name} not found")
+ValueError: Collection image_collection not found
+2026-02-22 16:01:33,021 - ingestion_pipeline - INFO - {"timestamp": "2026-02-22T08:01:33.020862", "message": "Processing document: test_graphrag, version: v1, is_latest: True", "doc_id": "test_graphrag", "version_id": "v1", "is_latest": true}
+2026-02-22 16:02:41,139 - ingestion_pipeline - ERROR - {"timestamp": "2026-02-22T08:02:41.138951", "message": "Ingestion failed: test_graphrag", "doc_id": "test_graphrag", "version_id": "v1"}
+Traceback (most recent call last):
+  File "/Users/ctt/Desktop/jupyter-test/llamaindex-rag/src/ingestion/service/knowledge_base.py", line 112, in process_document
+    self.vector_store.add_text_nodes(text_nodes)
+  File "/Users/ctt/Desktop/jupyter-test/llamaindex-rag/src/ingestion/persist/qdrant.py", line 71, in add_text_nodes
+    self.text_store.add(nodes)
+  File "/opt/anaconda3/envs/llamaindex-rag/lib/python3.12/site-packages/llama_index/vector_stores/qdrant/base.py", line 543, in add
+    points, ids = self._build_points(nodes, self.sparse_vector_name)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/envs/llamaindex-rag/lib/python3.12/site-packages/llama_index/vector_stores/qdrant/base.py", line 369, in _build_points
+    vectors.append({self.dense_vector_name: node.get_embedding()})
+                                            ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/envs/llamaindex-rag/lib/python3.12/site-packages/llama_index/core/schema.py", line 471, in get_embedding
+    raise ValueError("embedding not set.")
+ValueError: embedding not set.
+2026-02-22 16:23:13,835 - ingestion_pipeline - INFO - {"timestamp": "2026-02-22T08:23:13.835135", "message": "Processing document: test_graphrag, version: v1, is_latest: True", "doc_id": "test_graphrag", "version_id": "v1", "is_latest": true}
+2026-02-22 16:25:29,909 - ingestion_pipeline - INFO - {"timestamp": "2026-02-22T08:25:29.909697", "message": "Ingestion completed: /Users/ctt/Desktop/jupyter-test/llamaindex-rag/src/ingestion/tests/data/graphrag.pdf"}
+2026-02-22 16:33:50,164 - ingestion_pipeline - INFO - {"timestamp": "2026-02-22T08:33:50.164350", "message": "Processing document: test_graphrag, version: v1, is_latest: True", "doc_id": "test_graphrag", "version_id": "v1", "is_latest": true}
+2026-02-22 16:34:36,685 - ingestion_pipeline - ERROR - {"timestamp": "2026-02-22T08:34:36.684695", "message": "Ingestion failed: test_graphrag", "doc_id": "test_graphrag", "version_id": "v1"}
+Traceback (most recent call last):
+  File "/Users/ctt/Desktop/jupyter-test/llamaindex-rag/src/ingestion/service/knowledge_base.py", line 99, in process_document
+    raise Exception(f"Parsing failed: {parse_result.get('error')}")
+Exception: Parsing failed: 'ParsingGetResponse' object has no attribute 'get'
+2026-02-22 16:47:41,414 - ingestion_pipeline - INFO - {"timestamp": "2026-02-22T08:47:41.413864", "message": "Processing document: test_graphrag, version: v1, is_latest: True", "doc_id": "test_graphrag", "version_id": "v1", "is_latest": true}
+2026-02-22 16:47:41,416 - ingestion_pipeline - ERROR - {"timestamp": "2026-02-22T08:47:41.416826", "message": "Ingestion failed: test_graphrag", "doc_id": "test_graphrag", "version_id": "v1"}
+Traceback (most recent call last):
+  File "/Users/ctt/Desktop/jupyter-test/llamaindex-rag/src/ingestion/service/knowledge_base.py", line 99, in process_document
+    raise Exception(f"Parsing failed: {parse_result.get('error')}")
+Exception: Parsing failed: 'dict' object has no attribute 'presigned_url'
+2026-02-22 16:50:04,812 - ingestion_pipeline - INFO - {"timestamp": "2026-02-22T08:50:04.812380", "message": "Processing document: test_graphrag, version: v1, is_latest: True", "doc_id": "test_graphrag", "version_id": "v1", "is_latest": true}
+2026-02-22 16:50:21,049 - ingestion_pipeline - ERROR - {"timestamp": "2026-02-22T08:50:21.049130", "message": "Ingestion failed: test_graphrag", "doc_id": "test_graphrag", "version_id": "v1"}
+Traceback (most recent call last):
+  File "/Users/ctt/Desktop/jupyter-test/llamaindex-rag/src/ingestion/service/knowledge_base.py", line 99, in process_document
+    raise Exception(f"Parsing failed: {parse_result.get('error')}")
+Exception: Parsing failed: 'ParsingGetResponse' object has no attribute 'pages'
+2026-02-22 16:52:19,792 - ingestion_pipeline - INFO - {"timestamp": "2026-02-22T08:52:19.792698", "message": "Processing document: test_graphrag, version: v1, is_latest: True", "doc_id": "test_graphrag", "version_id": "v1", "is_latest": true}
+2026-02-22 16:52:37,941 - ingestion_pipeline - ERROR - {"timestamp": "2026-02-22T08:52:37.941816", "message": "Ingestion failed: test_graphrag", "doc_id": "test_graphrag", "version_id": "v1"}
+Traceback (most recent call last):
+  File "/Users/ctt/Desktop/jupyter-test/llamaindex-rag/src/ingestion/service/knowledge_base.py", line 99, in process_document
+    raise Exception(f"Parsing failed: {parse_result.get('error')}")
+Exception: Parsing failed: 'HeaderItem' object has no attribute 'rows'
+2026-02-22 16:56:24,880 - ingestion_pipeline - INFO - {"timestamp": "2026-02-22T08:56:24.879934", "message": "Processing document: test_graphrag, version: v1, is_latest: True", "doc_id": "test_graphrag", "version_id": "v1", "is_latest": true}
+2026-02-22 16:57:14,927 - ingestion_pipeline - ERROR - {"timestamp": "2026-02-22T08:57:14.923043", "message": "Ingestion failed: test_graphrag", "doc_id": "test_graphrag", "version_id": "v1"}
+Traceback (most recent call last):
+  File "/Users/ctt/Desktop/jupyter-test/llamaindex-rag/src/ingestion/service/knowledge_base.py", line 99, in process_document
+    raise Exception(f"Parsing failed: {parse_result.get('error')}")
+Exception: Parsing failed: 'HeaderItem' object has no attribute 'rows'
+2026-02-22 16:58:15,599 - ingestion_pipeline - INFO - {"timestamp": "2026-02-22T08:58:15.599671", "message": "Processing document: test_graphrag, version: v1, is_latest: True", "doc_id": "test_graphrag", "version_id": "v1", "is_latest": true}
+2026-02-22 17:46:36,061 - ingestion_pipeline - INFO - {"timestamp": "2026-02-22T09:46:36.058437", "message": "Ingestion completed: /Users/ctt/Desktop/jupyter-test/llamaindex-rag/src/ingestion/tests/data/graphrag.pdf"}
+2026-02-22 19:36:59,843 - ingestion_pipeline - INFO - {"timestamp": "2026-02-22T11:36:59.843177", "message": "Processing document: test_graphrag, version: v1, is_latest: True", "doc_id": "test_graphrag", "version_id": "v1", "is_latest": true}
+2026-02-22 19:54:36,325 - ingestion_pipeline - INFO - {"timestamp": "2026-02-22T11:54:36.325017", "message": "Processing document: test_graphrag, version: v1, is_latest: True", "doc_id": "test_graphrag", "version_id": "v1", "is_latest": true}
+2026-02-22 20:38:31,622 - ingestion_pipeline - INFO - {"timestamp": "2026-02-22T12:38:31.622595", "message": "Processing document: test_graphrag, version: v1, is_latest: True", "doc_id": "test_graphrag", "version_id": "v1", "is_latest": true}
+2026-02-22 21:07:05,439 - ingestion_pipeline - INFO - {"timestamp": "2026-02-22T13:07:05.438499", "message": "Ingestion completed: /Users/ctt/Desktop/jupyter-test/llamaindex-rag/src/ingestion/tests/data/test-parse.pdf"}
+2026-02-23 15:01:41,330 - ingestion_pipeline - INFO - {"timestamp": "2026-02-23T07:01:41.330400", "message": "Processing document: test_graphrag, version: v1, is_latest: True", "doc_id": "test_graphrag", "version_id": "v1", "is_latest": true}
+2026-02-23 15:06:07,539 - ingestion_pipeline - ERROR - {"timestamp": "2026-02-23T07:06:07.538327", "message": "Ingestion failed: test_graphrag", "doc_id": "test_graphrag", "version_id": "v1"}
+Traceback (most recent call last):
+  File "/Users/ctt/Desktop/jupyter-test/llamaindex-rag/src/ingestion/service/knowledge_base.py", line 112, in process_document
+    self.vector_store.add_text_nodes(text_nodes)
+  File "/Users/ctt/Desktop/jupyter-test/llamaindex-rag/src/ingestion/persist/qdrant.py", line 81, in add_text_nodes
+    self.text_store.add(nodes)
+  File "/opt/anaconda3/envs/llamaindex-rag/lib/python3.12/site-packages/llama_index/vector_stores/qdrant/base.py", line 551, in add
+    self._client.upload_points(
+  File "/opt/anaconda3/envs/llamaindex-rag/lib/python3.12/site-packages/qdrant_client/qdrant_client.py", line 1868, in upload_points
+    return self._client.upload_points(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/envs/llamaindex-rag/lib/python3.12/site-packages/qdrant_client/local/qdrant_local.py", line 831, in upload_points
+    self._upload_points(collection_name, points, update_filter=update_filter)
+  File "/opt/anaconda3/envs/llamaindex-rag/lib/python3.12/site-packages/qdrant_client/local/qdrant_local.py", line 840, in _upload_points
+    collection.upsert(
+  File "/opt/anaconda3/envs/llamaindex-rag/lib/python3.12/site-packages/qdrant_client/local/local_collection.py", line 2471, in upsert
+    self._upsert_point(point, update_filter=update_filter)
+  File "/opt/anaconda3/envs/llamaindex-rag/lib/python3.12/site-packages/qdrant_client/local/local_collection.py", line 2422, in _upsert_point
+    raise ValueError(f"Wrong input: Not existing vector name error: {vector_name}")
+ValueError: Wrong input: Not existing vector name error: text-sparse-new
+2026-02-23 15:13:31,395 - ingestion_pipeline - INFO - {"timestamp": "2026-02-23T07:13:31.395508", "message": "Processing document: test_graphrag, version: v1, is_latest: True", "doc_id": "test_graphrag", "version_id": "v1", "is_latest": true}
+2026-02-23 15:16:05,880 - ingestion_pipeline - ERROR - {"timestamp": "2026-02-23T07:16:05.879987", "message": "Ingestion failed: test_graphrag", "doc_id": "test_graphrag", "version_id": "v1"}
+Traceback (most recent call last):
+  File "/Users/ctt/Desktop/jupyter-test/llamaindex-rag/src/ingestion/service/knowledge_base.py", line 112, in process_document
+    self.vector_store.add_text_nodes(text_nodes)
+  File "/Users/ctt/Desktop/jupyter-test/llamaindex-rag/src/ingestion/persist/qdrant.py", line 81, in add_text_nodes
+    self.text_store.add(nodes)
+  File "/opt/anaconda3/envs/llamaindex-rag/lib/python3.12/site-packages/llama_index/vector_stores/qdrant/base.py", line 551, in add
+    self._client.upload_points(
+  File "/opt/anaconda3/envs/llamaindex-rag/lib/python3.12/site-packages/qdrant_client/qdrant_client.py", line 1868, in upload_points
+    return self._client.upload_points(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/envs/llamaindex-rag/lib/python3.12/site-packages/qdrant_client/local/qdrant_local.py", line 831, in upload_points
+    self._upload_points(collection_name, points, update_filter=update_filter)
+  File "/opt/anaconda3/envs/llamaindex-rag/lib/python3.12/site-packages/qdrant_client/local/qdrant_local.py", line 840, in _upload_points
+    collection.upsert(
+  File "/opt/anaconda3/envs/llamaindex-rag/lib/python3.12/site-packages/qdrant_client/local/local_collection.py", line 2471, in upsert
+    self._upsert_point(point, update_filter=update_filter)
+  File "/opt/anaconda3/envs/llamaindex-rag/lib/python3.12/site-packages/qdrant_client/local/local_collection.py", line 2422, in _upsert_point
+    raise ValueError(f"Wrong input: Not existing vector name error: {vector_name}")
+ValueError: Wrong input: Not existing vector name error: text-sparse-new
+2026-02-23 19:55:09,666 - ingestion_pipeline - INFO - {"timestamp": "2026-02-23T11:55:09.666362", "message": "Processing document: test_graphrag, version: v1, is_latest: True", "doc_id": "test_graphrag", "version_id": "v1", "is_latest": true}
+2026-02-23 20:33:11,651 - ingestion_pipeline - INFO - {"timestamp": "2026-02-23T12:33:11.651711", "message": "Processing document: test_graphrag, version: v1, is_latest: True", "doc_id": "test_graphrag", "version_id": "v1", "is_latest": true}
+2026-02-23 21:14:21,936 - ingestion_pipeline - INFO - {"timestamp": "2026-02-23T13:14:21.936182", "message": "Processing document: test_graphrag, version: v1, is_latest: True", "doc_id": "test_graphrag", "version_id": "v1", "is_latest": true}
+2026-02-23 21:20:04,536 - ingestion_pipeline - INFO - {"timestamp": "2026-02-23T13:20:04.536401", "message": "Ingestion completed: /Users/ctt/Desktop/jupyter-test/llamaindex-rag/src/ingestion/tests/data/test-parse.pdf"}
+2026-02-23 21:50:54,616 - ingestion_pipeline - INFO - {"timestamp": "2026-02-23T13:50:54.616422", "message": "Processing document: test_graphrag, version: v1, is_latest: True", "doc_id": "test_graphrag", "version_id": "v1", "is_latest": true}
+2026-02-23 22:01:29,836 - ingestion_pipeline - INFO - {"timestamp": "2026-02-23T14:01:29.836485", "message": "Processing document: test_graphrag, version: v1, is_latest: True", "doc_id": "test_graphrag", "version_id": "v1", "is_latest": true}
+2026-02-23 22:23:29,038 - ingestion_pipeline - INFO - {"timestamp": "2026-02-23T14:23:29.038837", "message": "Ingestion completed: /Users/ctt/Desktop/jupyter-test/llamaindex-rag/src/ingestion/tests/data/graphrag.pdf"}
+2026-02-24 22:46:46,560 - ingestion_pipeline - INFO - {"timestamp": "2026-02-24T14:46:46.560827", "message": "Processing document: test_graphrag, version: v1, is_latest: True", "doc_id": "test_graphrag", "version_id": "v1", "is_latest": true}
+2026-02-24 22:50:22,801 - ingestion_pipeline - INFO - {"timestamp": "2026-02-24T14:50:22.801458", "message": "Processing document: test_graphrag, version: v1, is_latest: True", "doc_id": "test_graphrag", "version_id": "v1", "is_latest": true}
